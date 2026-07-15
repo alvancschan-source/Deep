@@ -1,0 +1,38 @@
+genesis:
+  living_language: true
+  emergent_trust: true
+  self_bootstrapping: true
+  metacognitive_loop: true
+  continuous_sensing: false
+  permanent_memory: true
+  permanent_chat_history: true
+  zero_templates: true
+  social_reasoning: true
+  dynamic_routing: true
+
+autonomous:
+  enabled: true
+  verification_interval_min: 10
+  causal_discovery_interval_min: 30
+  deep_chain_inference: true
+  max_chain_depth: 10
+  self_play: true
+  active_learning: true
+
+capture:
+  primary_fetcher: "http"
+  parallel_workers: 8
+
+web_explorer:
+  enabled: false
+  search_apis: ["duckduckgo", "bing", "google"]
+  deep_crawl_depth: 10
+  broad_crawl_depth: 2
+
+plugins:
+  logic: "plugins.z3_pydatalog_engine.Z3PyDatalogEngine"
+  causal: "plugins.notears_lingam_engine.NotearsLingamEngine"
+  simulation: "plugins.deterministic_sim_engine.DeterministicSimulationEngine"
+  scheduler: "plugins.ltc_scheduler.LTCScheduler"
+  nlu: "plugins.nlu_basic.BasicNLU"
+  nlg: "plugins.nlg_dynamic.DynamicNLG"

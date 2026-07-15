@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "udlc-symbolic"
+version = "0.1.0"
+description = "Deterministic symbolic reasoning and append-only memory framework"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "networkx==3.3",
+  "PyYAML==6.0.2",
+  "z3-solver==4.13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy==1.10.1",
+  "ruff==0.5.2",
+  "types-PyYAML==6.0.12.20240311",
+]
+capture = [
+  "beautifulsoup4==4.12.3",
+  "playwright==1.45.0",
+]
+
+[tool.setuptools]
+py-modules = [
+  "conversation_memory",
+  "cot_engine",
+  "domain_sharder",
+  "factor_memory",
+  "genesis_concepts",
+  "genesis_language",
+  "genesis_metacognition",
+  "genesis_social_reasoning",
+  "genesis_trust",
+  "interactive_chat",
+  "main_loop",
+  "plugin_base",
+  "plugin_registry",
+  "task_interface",
+  "universal_capture",
+  "versioning",
+]
+
+[tool.setuptools.packages.find]
+include = ["plugins*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.10"
+check_untyped_defs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+warn_return_any = true
